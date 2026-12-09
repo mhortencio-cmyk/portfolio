@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Ortensi — Direção Criativa & Retoque Botânico</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        champagne: {
+                            50: '#FDFBF7',
+                            100: '#F6F1E9',
+                            200: '#EFE8DC',
+                            300: '#E4D8C8',
+                        },
+                        pistachio: {
+                            100: '#F0F4EF',
+                            200: '#E2E9DE',
+                            300: '#CBD7C5',
+                            800: '#3A4B35',
+                        },
+                        espresso: {
+                            700: '#4A3E35',
+                            800: '#322821',
+                            900: '#26201B',
+                        },
+                        gold: {
+                            DEFAULT: '#C59B68',
+                            light: '#E5C294',
+                            dark: '#9B7443',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Alex Brush"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'arch': '180px 180px 16px 16px',
+                        'arch-sm': '90px 90px 12px 12px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F1E9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD7C5;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C59B68;
+        }
+
+        /* Leaf Ambient Shadow Effect */
+        .leaf-shadow-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 20% 30%, rgba(38, 32, 27, 0.04) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 70%, rgba(58, 75, 53, 0.03) 0%, transparent 50%);
+            mix-blend-mode: multiply;
+        }
+
+        @keyframes leafSway {
+            0% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+            50% { transform: translate(12px, 8px) rotate(1.5deg) scale(1.02); }
+            100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+        }
+
+        .animated-shadow-bg {
+            animation: leafSway 18s ease-in-out infinite;
+        }
+
+        /* Custom Golden Glow & Foil Effects */
+        .gold-border-glow {
+            box-shadow: 0 0 15px rgba(197, 155, 104, 0.25);
+            transition: all 0.4s ease;
+        }
+        .gold-border-glow:hover {
+            box-shadow: 0 0 25px rgba(197, 155, 104, 0.5);
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(135deg, #C59B68 0%, #F5E3C3 50%, #A37A4C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scalloped Edge Effect */
+        .scallop-top {
+            background-image: radial-gradient(circle at 15px -5px, transparent 15px, #26201B 16px);
+            background-size: 30px 30px;
+            background-repeat: repeat-x;
+        }
+
+        /* Arch Window Container Hover expansion */
+        .arch-expand-card {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .arch-expand-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 35px -10px rgba(38, 32, 27, 0.12);
+        }
+
+        /* Silk Background Texture Overlay */
+        .bg-silk-texture {
+            background-color: #FDFBF7;
+            background-image: radial-gradient(#EFE8DC 0.75px, transparent 0.75px), radial-gradient(#CBD7C5 0.75px, #FDFBF7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            background-opacity: 0.3;
+        }
+
+        /* Modal Overlay Transition */
+        .modal-active {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+
+        body > section:not(#inicio) {
+            display: none;
+        }
+
+        body,
+        a,
+        button,
+        input,
+        textarea,
+        select,
+        [onclick] {
+            cursor: auto !important;
+        }
+
+        #main-header {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            background: rgba(253, 251, 247, 0.94);
+        }
+
+        #main-header nav,
+        #main-header > div > div {
+            gap: 1.5rem;
+        }
+
+        #main-header a {
+            text-decoration: none;
+        }
+
+        #main-header .brand-logo {
+            display: block;
+            width: 9rem;
+            height: auto;
+        }
+
+        #main-header #mobile-menu-btn,
+        #main-header #mobile-menu,
+        #briefing-modal,
+        #toast-msg {
+            display: none !important;
+        }
+
+        #inicio {
+            min-height: 100vh;
+            padding-top: 7rem;
+            padding-bottom: 5rem;
+        }
+
+        #inicio > div > div:nth-child(2) {
+            display: none;
+        }
+
+        #portfolio {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            padding: 0 !important;
+            overflow: hidden;
+            border-radius: 4px !important;
+            background: #F6F1E9;
+            box-shadow: none;
+        }
+
+        .portfolio-item > div:first-child {
+            aspect-ratio: 16 / 9;
+            border-radius: 0 !important;
+        }
+
+        #portfolio .portfolio-item > div:first-child img {
+            object-fit: contain;
+            background: #F6F1E9;
+        }
+
+        #portfolio .portfolio-item-cover > div:first-child img {
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .portfolio-item .p-4 {
+            padding: 1.25rem 1rem 0.75rem;
+            text-align: left;
+        }
+
+        .portfolio-item img {
+            transition: transform 700ms ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.035);
+        }
+
+        @media (max-width: 767px) {
+            #main-header > div {
+                gap: 1rem;
+            }
+
+            #main-header nav,
+            #main-header > div > div {
+                gap: 0.85rem;
+            }
+
+            #main-header nav > a + a {
+                margin-left: 0;
+            }
+
+            #main-header nav a,
+            #main-header > div > div a {
+                font-size: 0.62rem;
+                letter-spacing: 0.08em;
+            }
+
+            #main-header .header-contact {
+                padding: 0.55rem 0.65rem;
+                font-size: 0.58rem;
+            }
+
+            #main-header .brand-logo {
+                width: 7rem;
+            }
+
+            #portfolio {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+        }
+
+        @media (max-width: 420px) {
+            #main-header {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            #main-header .brand-logo {
+                width: 6rem;
+            }
+
+            #portfolio {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-champagne-50 text-espresso-900 font-sans selection:bg-pistachio-300 selection:text-espresso-900 overflow-x-hidden">
+
+    <!-- Fixed Luxury Header Nav -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-5 px-6 lg:px-12 backdrop-blur-md bg-champagne-50/80 border-b border-champagne-200/60">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Brand Logo - Left -->
+            <a href="#inicio" class="flex flex-row items-center gap-3 group cursor-pointer">
+                <img src="assets/logo-atelier-ortensi.png" alt="Atelier Ortensi" class="brand-logo">
+            </a>
+
+            <!-- Navigation Links & Contact CTA - Right -->
+            <nav class="flex items-center space-x-8 text-xs tracking-widest uppercase font-medium text-espresso-800">
+                <a href="#portfolio" class="hover:text-gold transition-colors duration-300">Trabalhos</a>
+                <a href="#contacto" class="header-contact px-5 py-2.5 rounded-full border border-gold/60 font-semibold text-espresso-900 hover:bg-gold hover:text-white transition-all duration-300">Contato</a>
+            </nav>
+
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-espresso-900 focus:outline-none" aria-label="Abrir menu">
+                <i class="ri-menu-2-line"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden pt-6 pb-4 px-4 flex-col space-y-4 text-center bg-champagne-100 border-t border-champagne-200 mt-4 rounded-b-2xl">
+            <a href="#portfolio">Trabalhos</a>
+            <a href="#contacto">Contato</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Aura Studio & Diptyque Inspired) -->
+    <section id="hero-hidden" class="relative min-h-screen pt-36 pb-20 px-6 overflow-hidden flex flex-col justify-between bg-silk-texture">
+        <!-- Ambient Leaf Sway Shadow Overlay -->
+        <div class="leaf-shadow-overlay animated-shadow-bg"></div>
+
+        <!-- Background Decorative Watermark Crest -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
+            <svg class="w-[800px] h-[800px] text-espresso-900" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                <circle cx="50" cy="50" r="45" stroke-width="0.5"/>
+                <ellipse cx="50" cy="50" rx="35" ry="45" stroke-width="0.5"/>
+            </svg>
+        </div>
+
+        <!-- Hero Title Block -->
+        <div class="max-w-4xl mx-auto text-center relative z-10 pt-8">
+            <div class="inline-flex items-center space-x-3 mb-4 px-4 py-1.5 rounded-full bg-pistachio-200/80 border border-pistachio-300 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span class="text-[11px] uppercase tracking-[0.25em] font-medium text-espresso-800">Atelier de Alta Costura Visual & Edição Botânica</span>
+            </div>
+
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.05] text-espresso-900 mb-6">
+                Crafting Timeless <br/>
+                <span class="font-serif italic font-normal gold-shimmer">Botanical & Beauty</span> Imagery
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-sm md:text-base text-espresso-700 font-light leading-relaxed tracking-wide mb-8">
+                Direção Criativa de Luxo • Edição Digital Editorial • Tratamento Orgânico de Texturas Botânicas & Perfumaria Fina
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso-900 text-champagne-50 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-gold transition-all duration-300 shadow-md">
+                    Ver Portfólio
+                </a>
+                <button onclick="openBriefingModal()" class="w-full sm:w-auto px-8 py-4 rounded-full border border-espresso-900/30 text-espresso-900 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-champagne-200/80 transition-all duration-300">
+                    Construir Briefing
+                </button>
+            </div>
+        </div>
+
+        <!-- Hero Arched Showcase Row (Aura Studio Style - 5 Arches) -->
+        <div class="max-w-7xl mx-auto w-full mt-16 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 lg:gap-5 items-end">
+                
+                <!-- Arch 1 -->
+                <div class="arch-card arch-expand-card group relative bg-champagne-200 p-2 rounded-arch border border-champagne-300/60 overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=1200&q=80', 'Fragrância Botânica Orgânica')">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80" alt="Fragrância Botânica" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Alta Perfumaria</span>
+                            <span class="font-serif text-sm">Aura de Flora</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arch 2 -->
+                <div class="arch-card arch-expand-card group relative bg-champagne-200 p-2 rounded-arch border border-champagne-300/60 overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80', 'Editorial de Beleza Natural')">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Editorial de Pele" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Retoque de Pele</span>
+                            <span class="font-serif text-sm">Luminosidade Natural</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arch 3 (Central Highlighted) -->
+                <div class="arch-card arch-expand-card group relative bg-champagne-200 p-2.5 rounded-arch border-2 border-gold/50 overflow-hidden cursor-pointer shadow-lg col-span-2 sm:col-span-1" onclick="openLightbox('https://images.unsplash.com/photo-1608248597260-8430e7df6504?auto=format&fit=crop&w=1200&q=80', 'Composição Estética & Arte Digital')">
+                    <div class="aspect-[3/4.5] rounded-arch overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1608248597260-8430e7df6504?auto=format&fit=crop&w=600&q=80" alt="Arte Botânica" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/70 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Direção de Arte</span>
+                            <span class="font-serif text-base">Atelier Ortensi Crest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arch 4 -->
+                <div class="arch-card arch-expand-card group relative bg-champagne-200 p-2 rounded-arch border border-champagne-300/60 overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80', 'Joalharia e Luxo Botânico')">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" alt="Joalharia Fina" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Campanhas</span>
+                            <span class="font-serif text-sm">Reflexos Dourados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arch 5 -->
+                <div class="arch-card arch-expand-card group relative bg-champagne-200 p-2 rounded-arch border border-champagne-300/60 overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80', 'Texturas Secas & Minimalismo')">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80" alt="Flores Secas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Natureza Morta</span>
+                            <span class="font-serif text-sm">Pampas & Cerâmica</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE "OLFACTORY & RETOUCHING DETAIL LANDSCAPE" (DIPTYQUE INSPIRED) -->
+    <section id="landscape" class="py-24 px-6 bg-pistachio-100 relative border-y border-pistachio-300/60">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="font-script text-3xl text-gold block mb-2">A Paisagem Olfativa & Visual</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-light text-espresso-900 mb-4">Análise Botânica & Anatomia do Retoque</h2>
+                <p class="text-xs uppercase tracking-widest text-espresso-700">Explore os pontos de detalhe para descobrir as camadas de edição e restauração orgânica.</p>
+            </div>
+
+            <!-- Diptyque Hotspot Canvas Area -->
+            <div class="relative max-w-5xl mx-auto rounded-3xl overflow-hidden bg-champagne-50 shadow-xl border border-champagne-300/80 p-4 md:p-8">
+                <div class="relative aspect-[16/10] md:aspect-[16/9] w-full rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=1600&q=80" alt="Botanical Olfactory Landscape" class="w-full h-full object-cover filter brightness-[0.97]">
+                    
+                    <!-- Soft gradient vignette -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-espresso-900/30 via-transparent to-espresso-900/20"></div>
+
+                    <!-- Hotspot 1: Skin / Botanical Petal Layer -->
+                    <div class="absolute top-[35%] left-[28%] group">
+                        <button onclick="showHotspotInfo('petal')" class="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/90 text-espresso-900 shadow-lg hover:scale-125 transition-transform duration-300">
+                            <span class="absolute inline-flex h-full w-full rounded-full bg-gold opacity-40 animate-ping"></span>
+                            <i class="ri-add-line text-sm"></i>
+                        </button>
+                        <span class="hidden md:inline-block absolute top-10 left-1/2 -translate-x-1/2 bg-espresso-900/90 text-white text-[10px] tracking-widest uppercase py-1 px-3 rounded-full whitespace-nowrap shadow-md">
+                            Fig. I — Pétalas de Flor de Laranjeira
+                        </span>
+                    </div>
+
+                    <!-- Hotspot 2: Glass Refraction & Light -->
+                    <div class="absolute top-[52%] left-[50%] group">
+                        <button onclick="showHotspotInfo('glass')" class="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/90 text-espresso-900 shadow-lg hover:scale-125 transition-transform duration-300">
+                            <span class="absolute inline-flex h-full w-full rounded-full bg-gold opacity-40 animate-ping"></span>
+                            <i class="ri-add-line text-sm"></i>
+                        </button>
+                        <span class="hidden md:inline-block absolute top-10 left-1/2 -translate-x-1/2 bg-espresso-900/90 text-white text-[10px] tracking-widest uppercase py-1 px-3 rounded-full whitespace-nowrap shadow-md">
+                            Fig. II — Refração do Vidro & Rótulo
+                        </span>
+                    </div>
+
+                    <!-- Hotspot 3: Botanical Shadow & Grading -->
+                    <div class="absolute top-[70%] left-[75%] group">
+                        <button onclick="showHotspotInfo('shadow')" class="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/90 text-espresso-900 shadow-lg hover:scale-125 transition-transform duration-300">
+                            <span class="absolute inline-flex h-full w-full rounded-full bg-gold opacity-40 animate-ping"></span>
+                            <i class="ri-add-line text-sm"></i>
+                        </button>
+                        <span class="hidden md:inline-block absolute top-10 left-1/2 -translate-x-1/2 bg-espresso-900/90 text-white text-[10px] tracking-widest uppercase py-1 px-3 rounded-full whitespace-nowrap shadow-md">
+                            Fig. III — Gradação Pistáchio & Sombras
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hotspot Information Cards Display Area -->
+                <div id="hotspot-display" class="mt-6 p-6 rounded-2xl bg-champagne-100/90 border border-champagne-300/80 transition-all duration-500">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div class="flex items-center space-x-4">
+                            <span id="hotspot-fig" class="font-serif text-2xl text-gold font-bold">Fig. I</span>
+                            <div>
+                                <h3 id="hotspot-title" class="font-serif text-xl text-espresso-900">Pétalas de Flor de Laranjeira & Macro Textura</h3>
+                                <p id="hotspot-desc" class="text-xs text-espresso-700 mt-1">Restauração de micro-texturas foliares e remoção não-destrutiva de imperfeições com manutenção dos poros botânicos e grão analógico.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-6 text-xs text-espresso-800 border-t md:border-t-0 pt-3 md:pt-0 border-champagne-300 w-full md:w-auto justify-between">
+                            <div>
+                                <span class="block text-[10px] text-gold uppercase tracking-wider">Técnica</span>
+                                <span id="hotspot-tech" class="font-medium">Separação de Frequência 16-Bit</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-gold uppercase tracking-wider">Paleta</span>
+                                <span id="hotspot-palette" class="font-medium">Sálvia & Champanhe Seco</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO & INTERACTIVE BEFORE / AFTER RETOUCHING ARCH -->
+    <section id="inicio" class="py-24 px-6 bg-champagne-50 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="mb-16">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-6 border-y border-champagne-200 py-5 md:py-6">
+                    <span class="text-[10px] md:text-[11px] uppercase tracking-[0.22em] text-espresso-700">Portfólio Selecionado</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light text-espresso-900">Ideias que ganham forma.</h2>
+                </div>
+
+            </div>
+
+            <!-- BEFORE / AFTER INTERACTIVE SLIDER ARCH -->
+            <div class="mb-20">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="text-xs uppercase tracking-widest text-gold font-semibold">Transformação Antes & Depois</span>
+                    <h3 class="font-serif text-2xl md:text-3xl text-espresso-900 mt-1">Arraste o Divisor para Revelar a Edição</h3>
+                </div>
+
+                <!-- Architectural Arch Frame Slider Container -->
+                <div class="relative max-w-3xl mx-auto aspect-[4/5] sm:aspect-[16/11] rounded-arch overflow-hidden shadow-2xl border-4 border-champagne-200 bg-champagne-100 select-none group" id="before-after-container">
+                    
+                    <!-- After Image (Full Base) -->
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80" alt="Depois - Retoque de Luxo Ortensi" class="absolute inset-0 w-full h-full object-cover">
+                    <span class="absolute top-6 right-6 bg-espresso-900/80 text-white text-[10px] tracking-widest uppercase py-1.5 px-4 rounded-full backdrop-blur-sm z-10">
+                        Ortensi Final Master
+                    </span>
+
+                    <!-- Before Image (Clipped Layer) -->
+                    <div id="before-image-wrap" class="absolute top-0 left-0 bottom-0 overflow-hidden w-1/2 border-r-2 border-gold z-20">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80" alt="Antes - RAW Original" class="absolute top-0 left-0 max-w-none h-full filter brightness-[0.9] contrast-[0.9] saturate-[0.85] sepia-[0.1]" id="before-img-target">
+                        <span class="absolute top-6 left-6 bg-champagne-50/90 text-espresso-900 text-[10px] tracking-widest uppercase py-1.5 px-4 rounded-full backdrop-blur-sm">
+                            Ficheiro RAW Bruto
+                        </span>
+                    </div>
+
+                    <!-- Slider Handle Divider -->
+                    <div id="slider-handle" class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center cursor-ew-resize">
+                        <div class="w-10 h-10 rounded-full bg-gold text-white shadow-xl flex items-center justify-center border-2 border-white text-base">
+                            <i class="ri-arrow-left-right-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Gallery (Arched Top Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="portfolio">
+                
+                <!-- Item 1: Perfumaria -->
+                <a href="https://www.behance.net/gallery/259017351/Portfolio-o-medico-eo-monstro" aria-label="Abrir projeto O médico e o monstro no Behance" target="_blank" rel="noopener noreferrer" class="portfolio-item portfolio-item-cover perfumaria group block text-inherit no-underline bg-champagne-100 rounded-arch border border-champagne-300/80 p-3 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative cursor-pointer">
+                        <img src="o médico e o mostro/Sem título-2-02.png" alt="Capa ilustrada do livro O Médico e o Monstro" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-espresso-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white/90 text-espresso-900 flex items-center justify-center text-xl shadow-lg">
+                                <i class="ri-search-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Design de livro</span>
+                        <h4 class="font-serif text-2xl uppercase text-espresso-900 mt-1">O MÉDICO E O MONSTRO</h4>
+                    </div>
+                </a>
+
+                <!-- Item 2: Editorial -->
+                <a href="https://www.behance.net/gallery/259120201/assombroso-burguer" aria-label="Abrir projeto Assombroso Burger no Behance" target="_blank" rel="noopener noreferrer" class="portfolio-item editorial group block text-inherit no-underline bg-champagne-100 rounded-arch border border-champagne-300/80 p-3 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative cursor-pointer">
+                        <img src="assombroso/assombroso-01.png" alt="Capa Assombroso Burger em letreiro neon sobre parede de tijolos" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-espresso-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white/90 text-espresso-900 flex items-center justify-center text-xl shadow-lg">
+                                <i class="ri-search-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Design de marca</span>
+                        <h4 class="font-serif text-2xl uppercase text-espresso-900 mt-1">ASSOMBROSO BURGER</h4>
+                    </div>
+                </a>
+
+                <!-- Item 3: Botânico -->
+                <a href="https://www.behance.net/gallery/259585211/folder-alistamento" aria-label="Abrir projeto Folder Alistamento no Behance" target="_blank" rel="noopener noreferrer" class="portfolio-item botanico group block text-inherit no-underline bg-champagne-100 rounded-arch border border-champagne-300/80 p-3 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative cursor-pointer">
+                        <img src="folder/folder alistamento-01.png" alt="Folder de Alistamento Militar aberto, com identidade visual azul, verde e amarela" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-espresso-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white/90 text-espresso-900 flex items-center justify-center text-xl shadow-lg">
+                                <i class="ri-search-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Folder</span>
+                        <h4 class="font-serif text-2xl uppercase text-espresso-900 mt-1">ALISTAMENTO MILITAR</h4>
+                    </div>
+                </a>
+
+                <!-- Item 4: Joalharia -->
+                <a href="https://www.behance.net/gallery/259583083/cartilha-de-libras" aria-label="Abrir projeto Cartilha de Libras no Behance" target="_blank" rel="noopener noreferrer" class="portfolio-item editorial group block text-inherit no-underline bg-champagne-100 rounded-arch border border-champagne-300/80 p-3 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative cursor-pointer">
+                        <img src="folder/apresentação cartilha libras-01.png" alt="Capa ilustrada da apresentação da Cartilha de Libras" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-espresso-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white/90 text-espresso-900 flex items-center justify-center text-xl shadow-lg">
+                                <i class="ri-search-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Cartilha</span>
+                        <h4 class="font-serif text-2xl uppercase text-espresso-900 mt-1">LIBRAS</h4>
+                    </div>
+                </a>
+
+                <!-- Item 5: Cosmética -->
+                <a href="https://www.behance.net/gallery/259460919/Floricutura-Contemporanea" aria-label="Abrir projeto Floricultura Contemporânea no Behance" target="_blank" rel="noopener noreferrer" class="portfolio-item perfumaria group block text-inherit no-underline bg-champagne-100 rounded-arch border border-champagne-300/80 p-3 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative cursor-pointer">
+                        <img src="floricultura contemporanea/floricultura comtemporanea-01.png" alt="Campo de tulipas e moinho no projeto Floricultura Contemporânea" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-espresso-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white/90 text-espresso-900 flex items-center justify-center text-xl shadow-lg">
+                                <i class="ri-search-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Design de web site</span>
+                        <h4 class="font-serif text-2xl uppercase text-espresso-900 mt-1">FLORICULTURA CONTEMPORÂNEA</h4>
+                    </div>
+                </a>
+
+                <!-- Item 6: Identidade Visual -->
+                <a href="https://www.behance.net/gallery/259592257/Panalys" aria-label="Abrir projeto Panalys no Behance" target="_blank" rel="noopener noreferrer" class="portfolio-item editorial group block text-inherit no-underline bg-champagne-100 rounded-arch border border-champagne-300/80 p-3 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative cursor-pointer">
+                        <img src="panalys/apresentação final-13.png" alt="Prancha da identidade visual Panalys para padaria artesanal" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-espresso-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white/90 text-espresso-900 flex items-center justify-center text-xl shadow-lg">
+                                <i class="ri-search-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Design de marca</span>
+                        <h4 class="font-serif text-2xl uppercase text-espresso-900 mt-1">PANALYS</h4>
+                    </div>
+                </a>
+
+                <!-- Item 7: Embalagens -->
+                <a href="https://www.behance.net/gallery/259697159/design-de-embalagens" aria-label="Abrir projeto Design de Embalagens no Behance" target="_blank" rel="noopener noreferrer" class="portfolio-item portfolio-item-cover botanico group block text-inherit no-underline bg-champagne-100 rounded-arch border border-champagne-300/80 p-3 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div class="aspect-[3/4] rounded-arch overflow-hidden relative cursor-pointer">
+                        <img src="assets/capa-slide-embalagens.jpg" alt="Capa de projetos de embalagens com diferentes modelos de caixas e embalagens" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-espresso-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white/90 text-espresso-900 flex items-center justify-center text-xl shadow-lg">
+                                <i class="ri-search-line"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Design de embalagem</span>
+                        <h4 class="font-serif text-2xl uppercase text-espresso-900 mt-1">EMBALAGENS</h4>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVICE ARCHITECTURE & INTERACTIVE BRIEFING BUILDER -->
+    <section id="servicos" class="py-24 px-6 bg-champagne-100 border-t border-champagne-300/60 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="font-script text-3xl text-gold block">Serviços de Curadoria</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-light text-espresso-900 mb-4">A Nossa Arquitetura Visual</h2>
+                <p class="text-xs uppercase tracking-widest text-espresso-700">Soluções feitas à medida para marcas de beleza, alta perfumaria e criadores de luxo.</p>
+            </div>
+
+            <!-- 3 Column Arched Cards (Fleur & Elara Vance Style) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                
+                <!-- Service 1 -->
+                <div class="bg-champagne-50 rounded-arch border border-champagne-300/80 p-8 flex flex-col justify-between text-center group hover:border-gold transition-all duration-500 shadow-sm hover:shadow-lg">
+                    <div>
+                        <div class="w-16 h-16 rounded-full bg-pistachio-200 text-espresso-900 mx-auto flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ri-compass-3-line text-gold"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Consultoria & Estética</span>
+                        <h3 class="font-serif text-2xl text-espresso-900 mt-2 mb-4">Direção de Arte & Style</h3>
+                        <p class="text-xs text-espresso-700 leading-relaxed font-light mb-6">
+                            Desenvolvimento de conceito editorial, moodboarding, definição de paleta botânica e direção visual para lançamentos de alta perfumaria e cosmética.
+                        </p>
+                    </div>
+                    <ul class="text-xs text-espresso-800 space-y-2 border-t border-champagne-200 pt-6 text-left">
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Moodboard & Guideline Visual</span></li>
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Curadoria de Cores & Sombras</span></li>
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Supervisão de Set Editorial</span></li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-champagne-50 rounded-arch border-2 border-gold/60 p-8 flex flex-col justify-between text-center group transition-all duration-500 shadow-md hover:shadow-xl relative overflow-hidden">
+                    <span class="absolute top-4 right-4 bg-gold text-white text-[9px] uppercase tracking-widest py-1 px-3 rounded-full">Popular</span>
+                    <div>
+                        <div class="w-16 h-16 rounded-full bg-champagne-200 text-espresso-900 mx-auto flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ri-magic-line text-gold"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Alta Frequência</span>
+                        <h3 class="font-serif text-2xl text-espresso-900 mt-2 mb-4">Retoque de Alta Costura</h3>
+                        <p class="text-xs text-espresso-700 leading-relaxed font-light mb-6">
+                            Tratamento minucioso de pele, preservação de textura natural, restauração de embalagens de vidro, joalharia fina e metais reflexivos.
+                        </p>
+                    </div>
+                    <ul class="text-xs text-espresso-800 space-y-2 border-t border-champagne-200 pt-6 text-left">
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Separação de Frequência 16-Bit</span></li>
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Dodge & Burn Micro-Mapeado</span></li>
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Correção Cromática de Luxo</span></li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-champagne-50 rounded-arch border border-champagne-300/80 p-8 flex flex-col justify-between text-center group hover:border-gold transition-all duration-500 shadow-sm hover:shadow-lg">
+                    <div>
+                        <div class="w-16 h-16 rounded-full bg-pistachio-200 text-espresso-900 mx-auto flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ri-plant-line text-gold"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Fotografia & CGI</span>
+                        <h3 class="font-serif text-2xl text-espresso-900 mt-2 mb-4">Campanhas Botânicas</h3>
+                        <p class="text-xs text-espresso-700 leading-relaxed font-light mb-6">
+                            Criação de ecossistemas digitais botânicos, fusão de fotografia estúdio com elementos orgânicos reais e gráficos 3D refinados.
+                        </p>
+                    </div>
+                    <ul class="text-xs text-espresso-800 space-y-2 border-t border-champagne-200 pt-6 text-left">
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Composição Botânica Digital</span></li>
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Simulação de Sombra Solar Orgânica</span></li>
+                        <li class="flex items-center space-x-2"><i class="ri-check-line text-gold"></i> <span>Exportação Master para Impressão</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Briefing Builder Interactive Banner -->
+            <div class="bg-espresso-900 text-champagne-50 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden shadow-2xl">
+                <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                    <svg class="w-96 h-96" viewBox="0 0 100 100" fill="currentColor">
+                        <circle cx="50" cy="50" r="45"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <span class="text-xs uppercase tracking-[0.3em] text-gold-light font-semibold">Simulador Personalizado</span>
+                    <h3 class="font-serif text-3xl md:text-4xl text-white mt-2 mb-4">Deseja calcular o âmbito do seu projeto?</h3>
+                    <p class="text-xs md:text-sm text-champagne-200 font-light mb-8">
+                        Utilize a nossa ferramenta interativa para escolher os serviços, volume de imagens e estilo pretendido para obter uma estimativa imediata do briefing.
+                    </p>
+                    <button onclick="openBriefingModal()" class="px-8 py-4 rounded-full bg-gold text-white text-xs uppercase tracking-widest font-semibold hover:bg-gold-light hover:text-espresso-900 transition-all duration-300 shadow-lg gold-border-glow">
+                        Abrir Construtor de Briefing
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SOBRE O ATELIER & MANIFESTO (Wedding / Invitation Elegance Style) -->
+    <section id="sobre" class="py-24 px-6 bg-champagne-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: Arched Image with Gold Line Art -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md aspect-[3/4] rounded-arch overflow-hidden shadow-none bg-transparent">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" alt="Composição floral para direção de arte Ortensi" class="w-full h-full object-cover rounded-arch">
+                    </div>
+                </div>
+
+                <!-- Right: Manifesto Content -->
+                <div class="lg:col-span-7">
+                    <span class="font-script text-3xl text-gold block mb-2">O Nosso Manifesto</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light text-espresso-900 mb-6 leading-tight">
+                        Onde a Botânica Encontra a Perfeição Digital
+                    </h2>
+
+                    <p class="text-sm text-espresso-800 leading-relaxed font-light mb-6">
+                        Fundado com a visão de harmonizar a precisão técnica da pós-produção com a sensibilidade orgânica da natureza, o <strong>Atelier Ortensi</strong> dedica-se a transformar cada imagem numa obra de arte atemporal.
+                    </p>
+
+                    <blockquote class="border-l-2 border-gold pl-6 py-2 my-6 font-serif italic text-lg md:text-xl text-espresso-800">
+                        "Não removemos marcas do tempo; sublimamos a luz para revelar a alma pura da flora e do rosto humano."
+                    </blockquote>
+
+                    <div class="mt-8 pt-4">
+                        <span class="font-script text-4xl text-espresso-900">Ortensi Creative Direction</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTEMUNHOS ELEGANTES (Aura Studio Style) -->
+    <section id="testemunhos" class="py-24 px-6 bg-pistachio-200/50 relative border-t border-pistachio-300">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <span class="text-xs uppercase tracking-widest text-gold font-semibold">Opiniões de Clientes</span>
+                <h2 class="font-serif text-4xl text-espresso-900 mt-1">Palavras de Quem Confia</h2>
+            </div>
+
+            <!-- Testimonial Card Container -->
+            <div class="relative bg-champagne-50 rounded-3xl p-8 md:p-12 border border-champagne-300 shadow-xl overflow-hidden">
+                <!-- Background Calligraphy Watermark -->
+                <div class="absolute -right-10 top-0 opacity-[0.05] pointer-events-none select-none font-script text-9xl text-espresso-900">
+                    Timeless Beauty
+                </div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                    
+                    <!-- Arched Client Avatar -->
+                    <div class="w-32 h-40 rounded-arch overflow-hidden border-2 border-gold flex-shrink-0 shadow-md">
+                        <img id="testimonial-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Diretora de Marca" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Quote Content -->
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="text-gold text-sm mb-3">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+
+                        <p id="testimonial-quote" class="font-serif text-xl md:text-2xl text-espresso-900 italic font-light leading-relaxed mb-6">
+                            "O retoque botânico do Atelier Ortensi elevou a nossa campanha de perfumaria para um nível de sofisticação que ultrapassou todas as expetativas da nossa maison em Paris."
+                        </p>
+
+                        <div>
+                            <h4 id="testimonial-author" class="font-serif text-lg font-semibold text-espresso-900">Aurelia Von Berg</h4>
+                            <p id="testimonial-role" class="text-xs uppercase tracking-widest text-gold">Diretora de Imagem • Maison de Flora</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="flex items-center justify-between mt-8 pt-6 border-t border-champagne-200">
+                    <span class="text-xs text-espresso-700 tracking-wider"><span id="testimonial-count">01</span> / 03</span>
+                    <div class="flex items-center space-x-3">
+                        <button onclick="prevTestimonial()" class="w-10 h-10 rounded-full border border-champagne-300 flex items-center justify-center text-espresso-900 hover:bg-gold hover:text-white transition-all">
+                            <i class="ri-arrow-left-s-line"></i>
+                        </button>
+                        <button onclick="nextTestimonial()" class="w-10 h-10 rounded-full border border-champagne-300 flex items-center justify-center text-espresso-900 hover:bg-gold hover:text-white transition-all">
+                            <i class="ri-arrow-right-s-line"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SCALLOPED CONTACT & BOOKING FOOTER (Wedding / Invitation Style) -->
+    <footer id="contacto" class="relative bg-espresso-900 text-champagne-50 pt-20 pb-12 px-6">
+        
+        <!-- Scalloped Top Mask Simulation -->
+        <div class="absolute top-0 left-0 right-0 h-6 bg-champagne-50" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-16">
+                
+                <!-- Left: Invitation Header & Info -->
+                <div class="lg:col-span-5">
+                    <div class="mb-6">
+                        <span class="font-script text-3xl text-gold block">Agendamento & Inquéritos</span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-light text-white mt-1">Inicie a Sua Consulta</h2>
+                    </div>
+
+                    <p class="text-xs text-champagne-300 font-light leading-relaxed mb-8">
+                        Atendemos marcas globais e direções criativas sob agendamento prévio. Envie-nos o seu briefing preliminar para análise.
+                    </p>
+
+                    <div class="space-y-4 text-xs tracking-wider text-champagne-200">
+                        <p class="flex items-center space-x-3">
+                            <i class="ri-map-pin-line text-gold"></i>
+                            <span>Brasília - DF, Brasil</span>
+                        </p>
+                        <p class="flex items-center space-x-3">
+                            <i class="ri-mail-send-line text-gold"></i>
+                            <span>ortensi@gmail.com</span>
+                        </p>
+                        <p class="flex items-center space-x-3">
+                            <i class="ri-time-line text-gold"></i>
+                            <span>Segunda a Sexta: 09:00 — 18:00</span>
+                        </p>
+                        <div class="flex items-center gap-3 pt-4">
+                            <a href="#" aria-label="Instagram" class="w-11 h-11 flex items-center justify-center rounded-full border border-gold/60 bg-gold/10 text-gold text-xl hover:bg-gold hover:text-espresso-900 hover:scale-105 transition-all duration-300"><i class="ri-instagram-line"></i></a>
+                            <a href="https://www.behance.net/mariaclaraf4" aria-label="Behance" target="_blank" rel="noopener noreferrer" class="w-11 h-11 flex items-center justify-center rounded-full border border-gold/60 bg-gold/10 text-gold text-xl hover:bg-gold hover:text-espresso-900 hover:scale-105 transition-all duration-300"><i class="ri-behance-line"></i></a>
+                            <a href="#" aria-label="Pinterest" class="w-11 h-11 flex items-center justify-center rounded-full border border-gold/60 bg-gold/10 text-gold text-xl hover:bg-gold hover:text-espresso-900 hover:scale-105 transition-all duration-300"><i class="ri-pinterest-line"></i></a>
+                            <a href="#" aria-label="LinkedIn" class="w-11 h-11 flex items-center justify-center rounded-full border border-gold/60 bg-gold/10 text-gold text-xl hover:bg-gold hover:text-espresso-900 hover:scale-105 transition-all duration-300"><i class="ri-linkedin-line"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Luxury Inquiry Form -->
+                <div class="lg:col-span-7 bg-espresso-800/80 p-8 md:p-10 rounded-3xl border border-gold/30 backdrop-blur-sm">
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-widest text-gold mb-2">Seu Nome *</label>
+                                <input type="text" required placeholder="Ex: Sofia De la Tour" class="w-full bg-espresso-900/60 border border-gold/40 rounded-xl px-4 py-3 text-xs text-white placeholder-espresso-700 focus:outline-none focus:border-gold transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-widest text-gold mb-2">Endereço de E-mail *</label>
+                                <input type="email" required placeholder="sofia@maison.com" class="w-full bg-espresso-900/60 border border-gold/40 rounded-xl px-4 py-3 text-xs text-white placeholder-espresso-700 focus:outline-none focus:border-gold transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-widest text-gold mb-2">Tipo de Serviço *</label>
+                                <select class="w-full bg-espresso-900/60 border border-gold/40 rounded-xl px-4 py-3 text-xs text-champagne-200 focus:outline-none focus:border-gold transition-colors">
+                                    <option>Retoque de Perfumaria & Luxo</option>
+                                    <option>Editorial de Pele / Alta Frequência</option>
+                                    <option>Direção de Arte Botânica</option>
+                                    <option>Campanha Completa</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-widest text-gold mb-2">Data Prevista do Lançamento</label>
+                                <input type="date" class="w-full bg-espresso-900/60 border border-gold/40 rounded-xl px-4 py-3 text-xs text-champagne-200 focus:outline-none focus:border-gold transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-gold mb-2">Detalhes do Projeto & Visão</label>
+                            <textarea rows="4" placeholder="Descreva brevemente o conceito, quantidade de imagens e diretrizes visuais..." class="w-full bg-espresso-900/60 border border-gold/40 rounded-xl px-4 py-3 text-xs text-white placeholder-espresso-700 focus:outline-none focus:border-gold transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-full bg-gold text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-gold-light hover:text-espresso-900 transition-all duration-300 shadow-md">
+                            Enviar Pedido de Consulta
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom Credits -->
+            <div class="border-t border-espresso-800 pt-8 text-center text-xs text-champagne-300">
+                <p>&copy; Atelier Ortensi. Todos os direitos reservados. Direção Criativa & Retoque Botânico.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE BRIEFING BUILDER MODAL -->
+    <div id="briefing-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso-900/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-champagne-50 border border-champagne-300 w-full max-w-2xl rounded-3xl p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            
+            <button onclick="closeBriefingModal()" class="absolute top-6 right-6 w-8 h-8 rounded-full bg-champagne-200 text-espresso-900 flex items-center justify-center hover:bg-gold hover:text-white transition-colors">
+                <i class="ri-close-line"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="font-script text-2xl text-gold block">Construtor de Briefing</span>
+                <h3 class="font-serif text-3xl text-espresso-900">Calculador do Projeto</h3>
+            </div>
+
+            <!-- Step 1: Select Services -->
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-espresso-800 font-semibold mb-3">1. Selecione os Serviços Requeridos:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <label class="flex items-center p-3 rounded-xl border border-champagne-300 bg-white cursor-pointer hover:border-gold">
+                            <input type="checkbox" value="150" onchange="calculateBriefing()" class="briefing-opt mr-3 accent-gold">
+                            <span>Retoque Frequência (150€ / foto)</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl border border-champagne-300 bg-white cursor-pointer hover:border-gold">
+                            <input type="checkbox" value="300" onchange="calculateBriefing()" class="briefing-opt mr-3 accent-gold">
+                            <span>Composição Botânica (300€ / foto)</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl border border-champagne-300 bg-white cursor-pointer hover:border-gold">
+                            <input type="checkbox" value="500" onchange="calculateBriefing()" class="briefing-opt mr-3 accent-gold">
+                            <span>Direção de Arte & Moodboard (500€)</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl border border-champagne-300 bg-white cursor-pointer hover:border-gold">
+                            <input type="checkbox" value="400" onchange="calculateBriefing()" class="briefing-opt mr-3 accent-gold">
+                            <span>Análise Olfativa Cromática (400€)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 2: Quantity Slider -->
+                <div>
+                    <div class="flex justify-between text-xs uppercase tracking-wider text-espresso-800 font-semibold mb-2">
+                        <span>2. Quantidade de Imagens:</span>
+                        <span id="img-count-val" class="text-gold font-bold">5 Foto(s)</span>
+                    </div>
+                    <input type="range" min="1" max="30" value="5" id="img-range" oninput="calculateBriefing()" class="w-full accent-gold bg-champagne-200 rounded-lg h-2 cursor-pointer">
+                </div>
+
+                <!-- Step 3: Estimated Summary Box -->
+                <div class="bg-pistachio-100 p-4 rounded-2xl border border-pistachio-300 flex items-center justify-between">
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-widest text-espresso-700">Estimativa do Investimento</span>
+                        <span id="briefing-total" class="font-serif text-3xl font-bold text-espresso-900">1,250 €</span>
+                    </div>
+                    <button onclick="confirmBriefing()" class="px-6 py-3 rounded-full bg-espresso-900 text-white text-xs uppercase tracking-widest font-semibold hover:bg-gold transition-colors">
+                        Solicitar Proposta
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso-900/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeLightbox()">
+        <div class="relative max-w-4xl max-h-[90vh] p-2 bg-champagne-50 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-espresso-900/80 text-white flex items-center justify-center hover:bg-gold">
+                <i class="ri-close-line"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Ampliação" class="max-h-[80vh] w-auto object-contain mx-auto rounded-xl">
+            <p id="lightbox-caption" class="text-center text-xs uppercase tracking-widest text-espresso-800 py-3 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-msg" class="fixed bottom-6 right-6 z-50 bg-espresso-900 text-white text-xs px-6 py-4 rounded-2xl shadow-2xl border border-gold/40 flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i class="ri-checkbox-circle-fill text-gold text-lg"></i>
+        <span id="toast-text">Mensagem enviada com sucesso!</span>
+    </div>
+
+    <script>
+        // --- MOBILE MENU TOGGLE ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // --- DIPTYQUE HOTSPOT INFORMATION DATA ---
+        const hotspotData = {
+            petal: {
+                fig: 'Fig. I',
+                title: 'Pétalas de Flor de Laranjeira & Macro Textura',
+                desc: 'Restauração de micro-texturas foliares e remoção não-destrutiva de imperfeições com manutenção dos poros botânicos e grão analógico.',
+                tech: 'Separação de Frequência 16-Bit',
+                palette: 'Sálvia & Champanhe Seco'
+            },
+            glass: {
+                fig: 'Fig. II',
+                title: 'Refração do Vidro & Rotulagem de Alta Costura',
+                desc: 'Limpeza de poeiras microscópicas na embalagem, realce de refracção de luz dourada e alinhamento geométrico do rótulo.',
+                tech: 'Vetorização & Dodge/Burn Vidros',
+                palette: 'Ouro Rosa & Cristal Mágico'
+            },
+            shadow: {
+                fig: 'Fig. III',
+                title: 'Gradação Pistáchio & Sombras Orgânicas',
+                desc: 'Ajuste de curvas tonais para emular a iluminação natural de estufa botânica com sombras suaves de folhas em movimento.',
+                tech: 'Gradação Cromática Manual',
+                palette: 'Verde Sálvia #CBD7C5'
+            }
+        };
+
+        function showHotspotInfo(key) {
+            const data = hotspotData[key];
+            if (!data) return;
+
+            document.getElementById('hotspot-fig').innerText = data.fig;
+            document.getElementById('hotspot-title').innerText = data.title;
+            document.getElementById('hotspot-desc').innerText = data.desc;
+            document.getElementById('hotspot-tech').innerText = data.tech;
+            document.getElementById('hotspot-palette').innerText = data.palette;
+
+            const box = document.getElementById('hotspot-display');
+            box.classList.add('ring-2', 'ring-gold');
+            setTimeout(() => box.classList.remove('ring-2', 'ring-gold'), 600);
+        }
+
+        // --- INTERACTIVE BEFORE/AFTER SLIDER ---
+        const container = document.getElementById('before-after-container');
+        const beforeWrap = document.getElementById('before-image-wrap');
+        const beforeImg = document.getElementById('before-img-target');
+        const handle = document.getElementById('slider-handle');
+
+        function updateSliderWidth() {
+            if (container && beforeImg) {
+                beforeImg.style.width = `${container.offsetWidth}px`;
+            }
+        }
+        window.addEventListener('resize', updateSliderWidth);
+        updateSliderWidth();
+
+        let isDragging = false;
+
+        function handleMove(e) {
+            if (!isDragging) return;
+            const rect = container.getBoundingClientRect();
+            let x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+            if (x < 0) x = 0;
+            if (x > rect.width) x = rect.width;
+
+            const percent = (x / rect.width) * 100;
+            beforeWrap.style.width = `${percent}%`;
+            handle.style.left = `${percent}%`;
+        }
+
+        if (container) {
+            container.addEventListener('mousedown', () => isDragging = true);
+            container.addEventListener('mouseup', () => isDragging = false);
+            container.addEventListener('mouseleave', () => isDragging = false);
+            container.addEventListener('mousemove', handleMove);
+
+            container.addEventListener('touchstart', () => isDragging = true);
+            container.addEventListener('touchend', () => isDragging = false);
+            container.addEventListener('touchmove', handleMove);
+        }
+
+        // --- PORTFOLIO CATEGORY FILTER ---
+        function filterPortfolio(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-espresso-900', 'text-white');
+                btn.classList.add('border-champagne-300', 'text-espresso-800');
+            });
+
+            event.currentTarget.classList.add('bg-espresso-900', 'text-white');
+            event.currentTarget.classList.remove('border-champagne-300');
+
+            const items = document.querySelectorAll('.portfolio-item');
+            items.forEach(item => {
+                if (category === 'todos' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // --- TESTIMONIALS CAROUSEL DATA & LOGIC ---
+        const testimonials = [
+            {
+                quote: '"O retoque botânico do Atelier Ortensi elevou a nossa campanha de perfumaria para um nível de sofisticação que ultrapassou todas as expetativas da nossa maison em Paris."',
+                author: 'Aurelia Von Berg',
+                role: 'Diretora de Imagem • Maison de Flora',
+                img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                quote: '"A atenção ao detalhe na preservação dos poros da pele e no brilho das joias é incomparável. É verdadeiramente alta costura para a imagem digital."',
+                author: 'Jean-Luc Laurent',
+                role: 'Editor de Fotografia • Vogue Editorial',
+                img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                quote: '"Trabalhar com a equipa Ortensi trouxe uma sensibilidade orgânica às nossas embalagens cosméticas. O simulador de briefings tornou todo o processo fluido."',
+                author: 'Camila Saldanha',
+                role: 'Fundadora • Botanique Skincare',
+                img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80'
+            }
+        ];
+
+        let currentTestimonial = 0;
+
+        function updateTestimonial() {
+            const data = testimonials[currentTestimonial];
+            document.getElementById('testimonial-quote').innerText = data.quote;
+            document.getElementById('testimonial-author').innerText = data.author;
+            document.getElementById('testimonial-role').innerText = data.role;
+            document.getElementById('testimonial-img').src = data.img;
+            document.getElementById('testimonial-count').innerText = `0${currentTestimonial + 1}`;
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            updateTestimonial();
+        }
+
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            updateTestimonial();
+        }
+
+        // --- BRIEFING BUILDER CALCULATOR ---
+        function openBriefingModal() {
+            document.getElementById('briefing-modal').classList.add('modal-active');
+        }
+
+        function closeBriefingModal() {
+            document.getElementById('briefing-modal').classList.remove('modal-active');
+        }
+
+        function calculateBriefing() {
+            const count = parseInt(document.getElementById('img-range').value);
+            document.getElementById('img-count-val').innerText = `${count} Foto(s)`;
+
+            let baseCost = 0;
+            const checkboxes = document.querySelectorAll('.briefing-opt:checked');
+            checkboxes.forEach(cb => {
+                baseCost += parseInt(cb.value);
+            });
+
+            const total = (baseCost * count);
+            document.getElementById('briefing-total').innerText = `${total.toLocaleString('pt-PT')} €`;
+        }
+
+        function confirmBriefing() {
+            closeBriefingModal();
+            showToast('O seu orçamento estimado foi anexado ao contacto.');
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- LIGHTBOX MODAL ---
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').innerText = caption;
+            document.getElementById('lightbox-modal').classList.add('modal-active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.remove('modal-active');
+        }
+
+        // --- FORM SUBMISSION & TOAST NOTIFICATION ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            showToast('Pedido de agendamento submetido com sucesso ao Atelier!');
+            e.target.reset();
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').innerText = text;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
